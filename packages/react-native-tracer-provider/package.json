@@ -1,6 +1,6 @@
 {
   "name": "@embrace-io/react-native-tracer-provider",
-  "version": "7.2.0",
+  "version": "7.3.0",
   "description": "A React Native for the Embrace SDK that conforms to the OpenTelemetry TracerProvider interface",
   "dependencies": {
     "@opentelemetry/api": "^1.9.0"
@@ -61,7 +61,7 @@
     "typescript": "^5.6.3"
   },
   "embrace": {
-    "iosVersion": "6.22.1",
+    "iosVersion": "6.23.0",
     "androidVersion": "8.4.0",
     "otelSwiftVersion": "2.1.1"
   },
