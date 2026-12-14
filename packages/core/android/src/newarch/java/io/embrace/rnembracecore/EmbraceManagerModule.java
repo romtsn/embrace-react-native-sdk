@@ -13,13 +13,8 @@ public class EmbraceManagerModule extends NativeEmbraceManagerSpec {
     }
 
     @Override
-    public void isStarted(Promise promise) {
-        impl.isStarted(promise);
-    }
-
-    @Override
-    public void startNativeEmbraceSDK(ReadableMap config, Promise promise) {
-        impl.startNativeEmbraceSDK(config, promise);
+    public boolean initializeReactNativeSDK(ReadableMap config) {
+        return impl.initializeReactNativeSDK(config);
     }
 
     @Override
@@ -28,23 +23,8 @@ public class EmbraceManagerModule extends NativeEmbraceManagerSpec {
     }
 
     @Override
-    public void getDefaultJavaScriptBundlePath(Promise promise) {
-        impl.getDefaultJavaScriptBundlePath(promise);
-    }
-
-    @Override
     public void setJavaScriptPatchNumber(String patch, Promise promise) {
         impl.setJavaScriptPatchNumber(patch, promise);
-    }
-
-    @Override
-    public void setReactNativeSDKVersion(String version, Promise promise) {
-        impl.setReactNativeSDKVersion(version, promise);
-    }
-
-    @Override
-    public void setReactNativeVersion(String version, Promise promise) {
-        impl.setReactNativeVersion(version, promise);
     }
 
     @Override
@@ -53,8 +33,8 @@ public class EmbraceManagerModule extends NativeEmbraceManagerSpec {
     }
 
     @Override
-    public void getCurrentSessionId(Promise promise) {
-        impl.getCurrentSessionId(promise);
+    public void getCurrentUserSessionId(Promise promise) {
+        impl.getCurrentUserSessionId(promise);
     }
 
     @Override
@@ -63,18 +43,18 @@ public class EmbraceManagerModule extends NativeEmbraceManagerSpec {
     }
 
     @Override
-    public void endSession(Promise promise) {
-        impl.endSession(promise);
+    public void endUserSession(Promise promise) {
+        impl.endUserSession(promise);
     }
 
     @Override
-    public void addSessionProperty(String key, String value, boolean permanent, Promise promise) {
-        impl.addSessionProperty(key, value, permanent, promise);
+    public void addUserSessionProperty(String key, String value, String scope, Promise promise) {
+        impl.addUserSessionProperty(key, value, scope, promise);
     }
 
     @Override
-    public void removeSessionProperty(String key, Promise promise) {
-        impl.removeSessionProperty(key, promise);
+    public void removeUserSessionProperty(String key, Promise promise) {
+        impl.removeUserSessionProperty(key, promise);
     }
 
     @Override
@@ -85,26 +65,6 @@ public class EmbraceManagerModule extends NativeEmbraceManagerSpec {
     @Override
     public void clearUserIdentifier(Promise promise) {
         impl.clearUserIdentifier(promise);
-    }
-
-    @Override
-    public void setUsername(String userName, Promise promise) {
-        impl.setUsername(userName, promise);
-    }
-
-    @Override
-    public void clearUsername(Promise promise) {
-        impl.clearUsername(promise);
-    }
-
-    @Override
-    public void setUserEmail(String userEmail, Promise promise) {
-        impl.setUserEmail(userEmail, promise);
-    }
-
-    @Override
-    public void clearUserEmail(Promise promise) {
-        impl.clearUserEmail(promise);
     }
 
     @Override

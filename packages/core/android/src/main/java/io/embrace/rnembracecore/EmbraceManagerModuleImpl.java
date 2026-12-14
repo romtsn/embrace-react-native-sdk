@@ -10,13 +10,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 import io.embrace.android.embracesdk.Embrace;
+import io.embrace.android.embracesdk.PropertyScope;
 import io.embrace.android.embracesdk.Severity;
 import io.embrace.android.embracesdk.internal.EmbraceInternalApi;
+import io.embrace.android.embracesdk.internal.ReactNativeInternalInterface;
 import io.embrace.android.embracesdk.network.EmbraceNetworkRequest;
 import io.embrace.android.embracesdk.network.http.HttpMethod;
 
 public class EmbraceManagerModuleImpl {
     public static final String NAME = "EmbraceManager";
+
+    private static final String REACT_NATIVE_VERSION_KEY = "reactNativeVersion";
+    private static final String SDK_VERSION_KEY = "sdkVersion";
+    private static final String JAVASCRIPT_PATCH_NUMBER_KEY = "javaScriptPatchNumber";
 
     private final ReactApplicationContext context;
 
@@ -24,23 +30,33 @@ public class EmbraceManagerModuleImpl {
         this.context = reactContext;
     }
 
-    public void isStarted(Promise promise) {
-        try {
-            Boolean success = Embrace.INSTANCE.isStarted();
-            promise.resolve(success);
-        } catch(Exception e) {
-            promise.reject("IS_STARTED_ERROR", "Error checking if Embrace SDK is started", e);
+    public boolean initializeReactNativeSDK(ReadableMap config) {
+        if (!Embrace.INSTANCE.isStarted()) {
+            return false;
         }
+
+        try {
+            ReactNativeInternalInterface rn = getReactNativeInternalInterface();
+
+            if (config.hasKey(REACT_NATIVE_VERSION_KEY)) {
+                rn.setReactNativeVersionNumber(config.getString(REACT_NATIVE_VERSION_KEY));
+            }
+
+            if (config.hasKey(SDK_VERSION_KEY)) {
+                rn.setReactNativeSdkVersion(config.getString(SDK_VERSION_KEY));
+            }
+
+            if (config.hasKey(JAVASCRIPT_PATCH_NUMBER_KEY)) {
+                rn.setJavaScriptPatchNumber(config.getString(JAVASCRIPT_PATCH_NUMBER_KEY));
+            }
+        } catch(Exception e) {
+            Log.e("Embrace", "Error setting React Native metadata", e);
+        }
+        return true;
     }
 
-    public void startNativeEmbraceSDK(ReadableMap config, Promise promise) {
-        // config for now is only used to setup the iOS SDK, the Android SDK reads its config from a file
-        try {
-            Embrace.INSTANCE.start(this.context.getApplicationContext());
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("START_SDK_ERROR", "Error starting Embrace SDK", e);
-        }
+    public ReactNativeInternalInterface getReactNativeInternalInterface() {
+        return EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface();
     }
 
     public void setUserIdentifier(String userIdentifier, Promise promise) {
@@ -52,48 +68,12 @@ public class EmbraceManagerModuleImpl {
         }
     }
 
-    public void setUsername(String username, Promise promise) {
-        try {
-            Embrace.INSTANCE.setUsername(username);
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("SET_USERNAME_ERROR", "Error setting username", e);
-        }
-    }
-
-    public void setUserEmail(String userEmail, Promise promise) {
-        try {
-            Embrace.INSTANCE.setUserEmail(userEmail);
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("SET_USER_EMAIL_ERROR", "Error setting user email", e);
-        }
-    }
-
-    public void clearUserEmail(Promise promise) {
-        try {
-            Embrace.INSTANCE.clearUserEmail();
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("CLEAR_USER_EMAIL_ERROR", "Error clearing user email", e);
-        }
-    }
-
     public void clearUserIdentifier(Promise promise) {
         try {
             Embrace.INSTANCE.clearUserIdentifier();
             promise.resolve(true);
         } catch(Exception e) {
             promise.reject("CLEAR_USER_IDENTIFIER_ERROR", "Error clearing user identifier", e);
-        }
-    }
-
-    public void clearUsername(Promise promise) {
-        try {
-            Embrace.INSTANCE.clearUsername();
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("CLEAR_USERNAME_ERROR", "Error clearing username", e);
         }
     }
 
@@ -185,7 +165,7 @@ public class EmbraceManagerModuleImpl {
 
     public void logUnhandledJSException(String name, String message, String type, String stacktrace, Promise promise) {
         try {
-            EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().logUnhandledJsException(name, message, type, stacktrace);
+            getReactNativeInternalInterface().logUnhandledJsException(name, message, type, stacktrace);
             promise.resolve(true);
         } catch(Exception e) {
             promise.reject("LOG_UNHANDLED_JS_EXCEPTION_ERROR", "Error logging unhandled JS exception", e);
@@ -194,68 +174,67 @@ public class EmbraceManagerModuleImpl {
 
     public void setJavaScriptPatchNumber(String number, Promise promise) {
         try {
-            EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().setJavaScriptPatchNumber(number);
+            getReactNativeInternalInterface().setJavaScriptPatchNumber(number);
             promise.resolve(true);
         } catch(Exception e) {
             promise.reject("SET_JS_PATCH_ERROR", "Error setting JavaScript patch number", e);
         }
     }
 
-    public void setReactNativeSDKVersion(String number, Promise promise) {
-        try {
-            EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().setReactNativeSdkVersion(number);
-            promise.resolve(true);
-        } catch (Exception e) {
-            promise.reject("SET_RN_SDK_VERSION_ERROR", "Error setting React Native SDK version", e);
-        }
-    }
-
-    public void setReactNativeVersion(String version, Promise promise) {
-        try {
-            EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().setReactNativeVersionNumber(version);
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("SET_RN_VERSION_ERROR", "Error setting React Native version", e);
-        }
-    }
-
     public void setJavaScriptBundlePath(String path, Promise promise) {
         try {
-            EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().setJavaScriptBundleUrl(this.context.getApplicationContext(), path);
+            getReactNativeInternalInterface().setJavaScriptBundleUrl(this.context.getApplicationContext(), path);
             promise.resolve(true);
         } catch(Exception e) {
             promise.reject("SET_JS_BUNDLE_PATH_ERROR", "Error setting JavaScript bundle path", e);
         }
     }
 
-    public void getDefaultJavaScriptBundlePath(Promise promise) {
-        promise.reject("GET_DEFAULT_JS_BUNDLE_PATH_UNSUPPORTED", "Unable to retrieve JS bundle path");
-    }
-
-    public void addSessionProperty(String key, String value, boolean permanent, Promise promise) {
+    public void addUserSessionProperty(String key, String value, String scope, Promise promise) {
+        PropertyScope propertyScope = toPropertyScope(scope);
+        if (propertyScope == null) {
+            promise.reject("ADD_USER_SESSION_PROPERTY_ERROR", "Invalid property scope: " + scope);
+            return;
+        }
         try {
-            Boolean success = Embrace.INSTANCE.addSessionProperty(key, value, permanent);
+            Boolean success = Embrace.INSTANCE.addUserSessionProperty(key, value, propertyScope);
             promise.resolve(success);
         } catch(Exception e) {
-            promise.reject("ADD_SESSION_PROPERTY_ERROR", "Error adding session property", e);
+            promise.reject("ADD_USER_SESSION_PROPERTY_ERROR", "Error adding user session property", e);
         }
     }
 
-    public void removeSessionProperty(String key, Promise promise) {
-        try {
-            Embrace.INSTANCE.removeSessionProperty(key);
-            promise.resolve(true);
-        } catch(Exception e) {
-            promise.reject("REMOVE_SESSION_PROPERTY_ERROR", "Error removing session property", e);
+    private static PropertyScope toPropertyScope(String scope) {
+        if (scope == null) {
+            return null;
+        }
+        switch (scope) {
+            case "userSession":
+                return PropertyScope.USER_SESSION;
+            case "process":
+                return PropertyScope.PROCESS;
+            case "permanent":
+                return PropertyScope.PERMANENT;
+            default:
+                return null;
         }
     }
 
-    public void endSession(Promise promise) {
+    public void removeUserSessionProperty(String key, Promise promise) {
         try {
-            Embrace.INSTANCE.endSession(false);
+            Embrace.INSTANCE.removeUserSessionProperty(key);
             promise.resolve(true);
         } catch(Exception e) {
-            promise.reject("END_SESSION_ERROR", "Error ending session", e);
+            promise.reject("REMOVE_USER_SESSION_PROPERTY_ERROR", "Error removing user session property", e);
+        }
+    }
+
+    public void endUserSession(Promise promise) {
+        try {
+            Embrace.INSTANCE.endUserSession();
+            promise.resolve(true);
+        } catch(Exception e) {
+            promise.reject("END_USER_SESSION_ERROR", "Error ending user session", e);
         }
     }
 
@@ -276,11 +255,11 @@ public class EmbraceManagerModuleImpl {
         }
     }
 
-    public void getCurrentSessionId(Promise promise) {
+    public void getCurrentUserSessionId(Promise promise) {
         try {
-            promise.resolve(Embrace.INSTANCE.getCurrentSessionId());
+            promise.resolve(Embrace.INSTANCE.getCurrentUserSessionId());
         } catch(Exception e) {
-            promise.reject("GET_CURRENT_SESSION_ID_ERROR", "Error getting current session ID", e);
+            promise.reject("GET_CURRENT_USER_SESSION_ID_ERROR", "Error getting current user session ID", e);
         }
     }
 
@@ -356,7 +335,7 @@ public class EmbraceManagerModuleImpl {
     }
 
     public boolean isNetworkSpanForwardingEnabled() {
-        return EmbraceInternalApi.INSTANCE.getReactNativeInternalInterface().isNetworkSpanForwardingEnabled();
+        return getReactNativeInternalInterface().isNetworkSpanForwardingEnabled();
     }
 
     public String generateW3cTraceparent() {

@@ -1,6 +1,6 @@
 {
   "name": "@embrace-io/react-native-navigation",
-  "version": "7.3.0",
+  "version": "8.0.0",
   "description": "A React Native wrapper for the OTel Navigation instrumentation library that creates telemetry data representing Navigation changes",
   "dependencies": {
     "@opentelemetry/api": "^1.9.0"
@@ -19,7 +19,7 @@
   },
   "peerDependencies": {
     "@react-navigation/native": "*",
-    "react-native": ">=0.56.0",
+    "react-native": ">=0.75.0",
     "react-native-navigation": "*"
   },
   "peerDependenciesMeta": {
@@ -38,8 +38,8 @@
     "typescript": "^5.6.3"
   },
   "embrace": {
-    "iosVersion": "6.23.0",
-    "androidVersion": "8.4.0",
+    "iosVersion": "7.2.0",
+    "androidVersion": "9.5.0",
     "otelSwiftVersion": "2.1.1"
   },
   "author": "Embrace <support@embrace.io> (https://embrace.io/)",

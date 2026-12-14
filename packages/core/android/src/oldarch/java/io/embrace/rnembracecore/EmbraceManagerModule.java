@@ -22,14 +22,9 @@ public class EmbraceManagerModule extends ReactContextBaseJavaModule {
         return EmbraceManagerModuleImpl.NAME;
     }
 
-    @ReactMethod
-    public void isStarted(Promise promise) {
-        impl.isStarted(promise);
-    }
-
-    @ReactMethod
-    public void startNativeEmbraceSDK(ReadableMap config, Promise promise) {
-        impl.startNativeEmbraceSDK(config, promise);
+    @ReactMethod(isBlockingSynchronousMethod = true)
+    public boolean initializeReactNativeSDK(ReadableMap config) {
+        return impl.initializeReactNativeSDK(config);
     }
 
     @ReactMethod
@@ -38,23 +33,8 @@ public class EmbraceManagerModule extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getDefaultJavaScriptBundlePath(Promise promise) {
-        impl.getDefaultJavaScriptBundlePath(promise);
-    }
-
-    @ReactMethod
     public void setJavaScriptPatchNumber(String patch, Promise promise) {
         impl.setJavaScriptPatchNumber(patch, promise);
-    }
-
-    @ReactMethod
-    public void setReactNativeSDKVersion(String version, Promise promise) {
-        impl.setReactNativeSDKVersion(version, promise);
-    }
-
-    @ReactMethod
-    public void setReactNativeVersion(String version, Promise promise) {
-        impl.setReactNativeVersion(version, promise);
     }
 
     @ReactMethod
@@ -63,8 +43,8 @@ public class EmbraceManagerModule extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void getCurrentSessionId(Promise promise) {
-        impl.getCurrentSessionId(promise);
+    public void getCurrentUserSessionId(Promise promise) {
+        impl.getCurrentUserSessionId(promise);
     }
 
     @ReactMethod
@@ -73,18 +53,18 @@ public class EmbraceManagerModule extends ReactContextBaseJavaModule {
     }
 
     @ReactMethod
-    public void endSession(Promise promise) {
-        impl.endSession(promise);
+    public void endUserSession(Promise promise) {
+        impl.endUserSession(promise);
     }
 
     @ReactMethod
-    public void addSessionProperty(String key, String value, boolean permanent, Promise promise) {
-        impl.addSessionProperty(key, value, permanent, promise);
+    public void addUserSessionProperty(String key, String value, String scope, Promise promise) {
+        impl.addUserSessionProperty(key, value, scope, promise);
     }
 
     @ReactMethod
-    public void removeSessionProperty(String key, Promise promise) {
-        impl.removeSessionProperty(key, promise);
+    public void removeUserSessionProperty(String key, Promise promise) {
+        impl.removeUserSessionProperty(key, promise);
     }
 
     @ReactMethod
@@ -95,26 +75,6 @@ public class EmbraceManagerModule extends ReactContextBaseJavaModule {
     @ReactMethod
     public void clearUserIdentifier(Promise promise) {
         impl.clearUserIdentifier(promise);
-    }
-
-    @ReactMethod
-    public void setUsername(String userName, Promise promise) {
-        impl.setUsername(userName, promise);
-    }
-
-    @ReactMethod
-    public void clearUsername(Promise promise) {
-        impl.clearUsername(promise);
-    }
-
-    @ReactMethod
-    public void setUserEmail(String userEmail, Promise promise) {
-        impl.setUserEmail(userEmail, promise);
-    }
-
-    @ReactMethod
-    public void clearUserEmail(Promise promise) {
-        impl.clearUserEmail(promise);
     }
 
     @ReactMethod

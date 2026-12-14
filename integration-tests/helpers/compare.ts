@@ -13,6 +13,13 @@ const isPresent = (v: unknown): boolean =>
 // Attribute keys whose value varies run-to-run: presence-checked, value ignored
 const VOLATILE_ATTR_KEYS = new Set([
   "session.id",
+  "emb.user_session_id",
+  "emb.session_part_id",
+  "emb.session_part_number",
+  "emb.user_session_number",
+  "emb.user_session_part_index",
+  "emb.user_session_start_ts",
+  "emb.app.version_startup_counter",
   "emb.cold_start",
   "emb.session_number",
   "emb.startup_duration",
@@ -52,6 +59,11 @@ const VOLATILE_ATTR_NAMESPACES = [
   "emb.usage.", // per-API call counters: which keys appear, and their counts, both vary
 ];
 
+// Attribute keys the SDK sets only on some devices: neither a missing nor an unexpected key fails, and the
+// value is compared when both sides have it.
+// emb.startup_launch_reason: Android sets it only on Android 15 and above.
+const OPTIONAL_ATTR_KEYS = new Set(["emb.startup_launch_reason"]);
+
 const isVolatileKey = (key: string): boolean =>
   VOLATILE_ATTR_KEYS.has(key) ||
   VOLATILE_ATTR_NAMESPACES.some(prefix => key.startsWith(prefix));
@@ -61,6 +73,8 @@ const isVolatileKey = (key: string): boolean =>
 // the connectivity check finishes before the span starts.
 const VOLATILE_SPAN_NAMES = new Set([
   "emb-state-network",
+  "emb-sdk-init",
+  "emb-embrace-init",
 ]);
 
 // ---- shared types ----
@@ -77,18 +91,20 @@ export const compareAttributes = (
   const expectedMap = new Map(expected.map(a => [a.key, a.value]));
 
   for (const [key, value] of expectedMap) {
-    if (isVolatileKey(key)) {
+    if (isVolatileKey(key) && value !== "") {
       if (!isPresent(actualMap.get(key))) {
         errors.push(`missing volatile attribute "${key}"`);
       }
     } else if (!actualMap.has(key)) {
-      errors.push(`missing attribute "${key}"`);
+      if (!OPTIONAL_ATTR_KEYS.has(key)) {
+        errors.push(`missing attribute "${key}"`);
+      }
     } else if (actualMap.get(key) !== value) {
       errors.push(`attribute "${key}" expected "${value}", got "${actualMap.get(key)}"`);
     }
   }
   for (const key of actualMap.keys()) {
-    if (!expectedMap.has(key)) {
+    if (!expectedMap.has(key) && !OPTIONAL_ATTR_KEYS.has(key)) {
       errors.push(`unexpected attribute "${key}"`);
     }
   }
@@ -138,12 +154,15 @@ const VOLATILE_FIELDS: {key: keyof EmbraceSpanData; valid: (v: unknown) => boole
   {key: "start_time_unix_nano", valid: isPresent},
 ];
 
+export const isRootParentId = (parentId: string | undefined): boolean =>
+  !parentId || parentId === "0000000000000000";
+
 // Resolve a parent_span_id to the parent's name within a set; root/absent/unknown → null.
 export const parentNameOf = (
   parentId: string | undefined,
   idToName: Map<string, string>,
 ): string | null =>
-  !parentId || parentId === "0000000000000000" ? null : idToName.get(parentId) ?? null;
+  isRootParentId(parentId) ? null : idToName.get(parentId!) ?? null;
 
 export const idToNameMap = (spans: EmbraceSpanData[]): Map<string, string> => {
   const m = new Map<string, string>();

@@ -1,0 +1,319 @@
+{
+  "spans": [
+    {
+      "resource": {
+        "hosted_sdk_version": "7.3.0",
+        "app_framework": 2,
+        "device_manufacturer": "Apple",
+        "device_model": "arm64",
+        "disk_total_capacity": 1995165736960,
+        "telemetry.sdk.language": "swift",
+        "hosted_platform_version": "0.87.0",
+        "os_build": "25G342",
+        "os_type": "darwin",
+        "service.name": "io.embrace.rn87:rn87",
+        "app_version": "1.0",
+        "launch_count": null,
+        "environment": "dev",
+        "app_bundle_id": "io.embrace.rn87",
+        "process_start_time": 1796133790561639200,
+        "build": "1",
+        "screen_resolution": null,
+        "service.version": "1.0",
+        "process_pre_warm": false,
+        "os_version": "27.2",
+        "environment_detail": "si",
+        "os_alternate_type": "iOS",
+        "os_name": "ios",
+        "react_native_bundle_id": "a5a8aa66ede1bf81d97ff1bdd22028a8",
+        "sdk_version": "7.2.0",
+        "device_architecture": "arm64e",
+        "sdk_platform": "ios",
+        "jailbroken": false,
+        "build_id": "72CF9D0000E23A1185D628C773B3191E",
+        "process_identifier": "7F6B8E6117744F65AEB38BE5C630E163"
+      },
+      "metadata": {
+        "personas": []
+      },
+      "version": "1.0",
+      "data": {
+        "span_snapshots": [
+          {
+            "name": "test-5",
+            "status": "unset",
+            "start_time_unix_nano": 1796133829880524000,
+            "events": [],
+            "trace_id": "cada12a38c671e7ddd69555f1b8999f3",
+            "attributes": [
+              {
+                "value": "ADAEE9C83DAC4DA2AC867943E99AAB64",
+                "key": "emb.session_part_id"
+              },
+              {
+                "value": "perf",
+                "key": "emb.type"
+              },
+              {
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC",
+                "key": "emb.user_session_id"
+              },
+              {
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC",
+                "key": "session.id"
+              }
+            ],
+            "span_id": "69cbf0fa3f26bf6b",
+            "links": []
+          }
+        ],
+        "spans": [
+          {
+            "name": "emb-session",
+            "status": "ok",
+            "start_time_unix_nano": 1796133843906925000,
+            "events": [
+              {
+                "name": "emb-ui-tap",
+                "attributes": [
+                  {
+                    "value": "ux.tap",
+                    "key": "emb.type"
+                  },
+                  {
+                    "value": "RCTParagraphComponentView",
+                    "key": "view.name"
+                  },
+                  {
+                    "value": "201,425",
+                    "key": "tap.coords"
+                  }
+                ],
+                "time_unix_nano": 1796133845546805000
+              },
+              {
+                "name": "emb-ui-tap",
+                "attributes": [
+                  {
+                    "key": "view.name",
+                    "value": "RCTParagraphComponentView"
+                  },
+                  {
+                    "key": "tap.coords",
+                    "value": "120,815"
+                  },
+                  {
+                    "key": "emb.type",
+                    "value": "ux.tap"
+                  }
+                ],
+                "time_unix_nano": 1796133844026193200
+              }
+            ],
+            "end_time_unix_nano": 1796133846484804000,
+            "trace_id": "5c076980c17cf1510609243cbe9f84a4",
+            "span_id": "d7e870906ad04e4c",
+            "attributes": [
+              {
+                "key": "emb.type",
+                "value": "ux.session"
+              },
+              {
+                "key": "session.id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "emb.user_session_id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "emb.session_part_id",
+                "value": "BDCB9BC5219A4D7C96B9F5FA05CD3A6D"
+              },
+              {
+                "key": "emb.state",
+                "value": "foreground"
+              },
+              {
+                "key": "emb.cold_start",
+                "value": "false"
+              },
+              {
+                "key": "emb.terminated",
+                "value": "false"
+              },
+              {
+                "key": "emb.clean_exit",
+                "value": "true"
+              },
+              {
+                "key": "emb.heartbeat_time_unix_nano",
+                "value": "1796133843907033088"
+              },
+              {
+                "key": "emb.session_part_number",
+                "value": "7"
+              },
+              {
+                "key": "emb.user_session_part_index",
+                "value": "7"
+              },
+              {
+                "key": "emb.user_session_start_ts",
+                "value": "1796133793728869888"
+              },
+              {
+                "key": "emb.user_session_max_duration_seconds",
+                "value": "43200"
+              },
+              {
+                "key": "emb.user_session_inactivity_timeout_seconds",
+                "value": "1800"
+              }
+            ],
+            "links": []
+          },
+          {
+            "name": "span",
+            "status": "unset",
+            "start_time_unix_nano": 1796133843907490000,
+            "events": [],
+            "end_time_unix_nano": 1796133845850606800,
+            "trace_id": "fc310c248c04242dfa297d28355a9830",
+            "span_id": "913fc7589f075475",
+            "attributes": [
+              {
+                "key": "view.state.end",
+                "value": "inactive"
+              },
+              {
+                "key": "emb.user_session_id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "package",
+                "value": "@react-navigation/native"
+              },
+              {
+                "key": "emb.type",
+                "value": "ux.view"
+              },
+              {
+                "key": "view.name",
+                "value": "span"
+              },
+              {
+                "key": "test.attr",
+                "value": "654321"
+              },
+              {
+                "key": "session.id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "emb.session_part_id",
+                "value": "BDCB9BC5219A4D7C96B9F5FA05CD3A6D"
+              },
+              {
+                "key": "view.launch",
+                "value": "false"
+              }
+            ],
+            "links": []
+          },
+          {
+            "name": "global-parent",
+            "status": "unset",
+            "start_time_unix_nano": 1796133845613692200,
+            "events": [],
+            "end_time_unix_nano": 1796133845613857000,
+            "trace_id": "b44fcc4169adf268f09bed5d4feeb313",
+            "span_id": "7650957a78662f3d",
+            "attributes": [
+              {
+                "key": "emb.type",
+                "value": "perf"
+              },
+              {
+                "key": "emb.user_session_id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "set-via-active-span",
+                "value": "true"
+              },
+              {
+                "key": "emb.session_part_id",
+                "value": "BDCB9BC5219A4D7C96B9F5FA05CD3A6D"
+              },
+              {
+                "key": "session.id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              }
+            ],
+            "links": []
+          },
+          {
+            "name": "other-tracer-child",
+            "status": "unset",
+            "start_time_unix_nano": 1796133845613800000,
+            "events": [],
+            "parent_span_id": "7650957a78662f3d",
+            "end_time_unix_nano": 1796133845613838000,
+            "trace_id": "b44fcc4169adf268f09bed5d4feeb313",
+            "span_id": "7bb2911f76f6c83d",
+            "attributes": [
+              {
+                "key": "emb.session_part_id",
+                "value": "BDCB9BC5219A4D7C96B9F5FA05CD3A6D"
+              },
+              {
+                "key": "session.id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "emb.user_session_id",
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC"
+              },
+              {
+                "key": "emb.type",
+                "value": "perf"
+              }
+            ],
+            "links": []
+          },
+          {
+            "name": "non-embrace-parent-child",
+            "status": "unset",
+            "start_time_unix_nano": 1796133845613870000,
+            "events": [],
+            "end_time_unix_nano": 1796133845613912000,
+            "trace_id": "bf37e5fc90ec1083b0541901f5c33a93",
+            "span_id": "138332336cc4f017",
+            "attributes": [
+              {
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC",
+                "key": "session.id"
+              },
+              {
+                "value": "BDCB9BC5219A4D7C96B9F5FA05CD3A6D",
+                "key": "emb.session_part_id"
+              },
+              {
+                "value": "perf",
+                "key": "emb.type"
+              },
+              {
+                "value": "ECF5AF18BF3140D48199DCDA09DB0EDC",
+                "key": "emb.user_session_id"
+              }
+            ],
+            "links": []
+          }
+        ]
+      },
+      "type": "spans"
+    }
+  ],
+  "logs": []
+}

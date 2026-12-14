@@ -1,15 +1,16 @@
 {
   "name": "@embrace-io/react-native",
-  "version": "7.3.0",
+  "version": "8.0.0",
   "description": "A React Native wrapper for the Embrace SDK",
   "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
     "glob": "^15.0.0",
     "inquirer": "^12.0.0",
     "xcode": "^4.0.0"
   },
   "peerDependencies": {
-    "expo": ">=47.0.0",
-    "react-native": ">=0.56.0"
+    "expo": ">=52.0.0",
+    "react-native": ">=0.75.0"
   },
   "peerDependenciesMeta": {
     "expo": {
@@ -24,7 +25,10 @@
     "android/dependencies.gradle",
     "ios",
     "RNEmbraceCore.podspec",
-    "src/NativeEmbraceManager.ts"
+    "Package.swift",
+    "react-native.config.js",
+    "src/NativeEmbraceManager.ts",
+    "src/NativeEmbraceTracerProvider.ts"
   ],
   "author": "Embrace <support@embrace.io> (https://embrace.io/)",
   "bugs": {
@@ -57,20 +61,18 @@
     "bug tracker"
   ],
   "scripts": {
-    "js:shared": "mkdir -p ./src/interfaces/common && cp -r ../../common/js/* ./src/interfaces/common",
-    "ios:shared": "mkdir -p ./ios/common && cp -r ../../common/ios/* ./ios/common/",
     "android:test": "cd test-project && yarn install && cd android && ./gradlew :app:detekt && ./gradlew :app:testDebugUnitTest && cd ../../",
-    "build": "yarn run js:shared && yarn run ios:shared && node update_android_version.ts && tsc && cp app.plugin.js lib/",
-    "ios:install": "yarn run ios:shared && cd test-project && yarn install && cd ios && rm -rf ~/Library/Caches/CocoaPods && rm -f Podfile.lock && USE_FRAMEWORKS=dynamic pod install --repo-update && rm .xcode.env.local",
-    "ios:test": "yarn run ios:shared && ../../scripts/run-ios-tests-no-coverage.sh test-project/ios/RNEmbraceCoreTests.xcworkspace RNEmbraceCoreTests"
+    "build": "node update_android_version.ts && node update_ios_version.ts && tsc && cp app.plugin.js lib/",
+    "ios:install": "cd test-project && yarn install && cd ios && rm -rf ~/Library/Caches/CocoaPods && rm -f Podfile.lock && USE_FRAMEWORKS=dynamic pod install --repo-update && rm .xcode.env.local",
+    "ios:test": "../../scripts/run-ios-tests-no-coverage.sh test-project/ios/RNEmbraceCoreTests.xcworkspace RNEmbraceCoreTests"
   },
   "devDependencies": {
     "expo": "^58.0.19",
     "typescript": "^5.6.3"
   },
   "embrace": {
-    "iosVersion": "6.23.0",
-    "androidVersion": "8.4.0",
+    "iosVersion": "7.2.0",
+    "androidVersion": "9.5.0",
     "otelSwiftVersion": "2.1.1"
   },
   "codegenConfig": {
@@ -80,5 +82,8 @@
     "android": {
       "javaPackageName": "io.embrace.rnembracecore"
     }
+  },
+  "swiftpmConfig": {
+    "name": "RNEmbraceCore"
   }
 }

@@ -4,31 +4,35 @@
       "resource": {
         "app_version": "1.0",
         "app_framework": 2,
-        "build_id": "4FE4870C5C9047ADB89E956A39A3B7E1",
+        "build_id": "9BE317C6629E43A3A36EBF899E762EA4",
         "app_ecosystem_id": "io.embrace.rn87",
         "build_type": "release",
         "build_flavor": "",
         "environment": "prod",
         "bundle_version": "1",
-        "sdk_version": "8.4.0",
+        "sdk_version": "9.5.0",
         "sdk_simple_version": 53,
-        "react_native_bundle_id": "4F3C86A1E521E8C6F4995D2F86B0CE83",
+        "react_native_bundle_id": "FD3FD584E9C77A33AC81227EAE9F9470",
         "hosted_platform_version": "0.87.0",
-        "hosted_sdk_version": "7.1.0",
+        "hosted_sdk_version": "7.3.0",
         "device_manufacturer": "Google",
         "device_model": "sdk_gphone64_arm64",
         "device_architecture": "arm64-v8a",
         "jailbroken": false,
-        "disk_total_capacity": 6228115456,
+        "disk_total_capacity": 10411143168,
         "os_type": "linux",
         "os_name": "android",
-        "os_version": "14",
-        "os_code": "34",
-        "screen_resolution": "1080x2209",
-        "num_cores": 4
+        "os_version": "17",
+        "os_code": "37",
+        "screen_resolution": "1280x2856",
+        "num_cores": 4,
+        "device_soc_model": "ranchu",
+        "otel_sdk_mode": "compat"
       },
       "metadata": {
-        "personas": [],
+        "personas": [
+          "first_day"
+        ],
         "timezone_description": "Europe/London",
         "locale": "en_US"
       },
@@ -37,44 +41,48 @@
       "data": {
         "spans": [
           {
-            "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
-            "span_id": "268245c436c17055",
-            "parent_span_id": "1fa8558b950c9907",
+            "trace_id": "f81283cea466a6b34b304bda0c4343bc",
+            "span_id": "58b74b6deea52eb8",
+            "parent_span_id": "f530542463e9b726",
             "name": "emb-MainActivity-start",
-            "start_time_unix_nano": 1790701161218000000,
-            "end_time_unix_nano": 1790701161221000000,
+            "start_time_unix_nano": 1795715983366000000,
+            "end_time_unix_nano": 1795715983375000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "21"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "perf"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
               }
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -82,44 +90,48 @@
             ]
           },
           {
-            "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
-            "span_id": "c6cb2127f8e19819",
-            "parent_span_id": "1fa8558b950c9907",
+            "trace_id": "f81283cea466a6b34b304bda0c4343bc",
+            "span_id": "0e7a05e5adbedf7c",
+            "parent_span_id": "f530542463e9b726",
             "name": "emb-MainActivity-resume",
-            "start_time_unix_nano": 1790701161221000000,
-            "end_time_unix_nano": 1790701161221000000,
+            "start_time_unix_nano": 1795715983441000000,
+            "end_time_unix_nano": 1795715983457000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "22"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "perf"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
               }
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -127,44 +139,48 @@
             ]
           },
           {
-            "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
-            "span_id": "1fa8558b950c9907",
+            "trace_id": "f81283cea466a6b34b304bda0c4343bc",
+            "span_id": "f530542463e9b726",
             "parent_span_id": "0000000000000000",
             "name": "emb-MainActivity-hot-time-to-initial-display",
-            "start_time_unix_nano": 1790701161218000000,
-            "end_time_unix_nano": 1790701161221000000,
+            "start_time_unix_nano": 1795715983366000000,
+            "end_time_unix_nano": 1795715983457000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "20"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "perf.ui_load"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
               }
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -172,38 +188,38 @@
             ]
           },
           {
-            "trace_id": "4e146d27b2d4f67ca9aa48da4482839d",
-            "span_id": "e4566dd89de6cd5d",
+            "trace_id": "8bc170c2c3a6bf24558c2314956e24d9",
+            "span_id": "d59e25f799623058",
             "parent_span_id": "0000000000000000",
             "name": "log",
-            "start_time_unix_nano": 1790701161221000000,
-            "end_time_unix_nano": 1790701162838000000,
+            "start_time_unix_nano": 1795715983456000000,
+            "end_time_unix_nano": 1795715985524000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "23"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "ux.view"
               },
               {
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
+              },
+              {
                 "key": "package",
                 "value": "@react-navigation/native"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
-              },
-              {
                 "key": "test.attr",
-                "value": "654321"
+                "value": "654321.0"
               },
               {
                 "key": "view.launch",
@@ -220,16 +236,20 @@
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -237,38 +257,38 @@
             ]
           },
           {
-            "trace_id": "7d3664789ca545da1da6130932751814",
-            "span_id": "4b408f019dd7f00d",
+            "trace_id": "3f8cba9000d621b5a181298360b952c7",
+            "span_id": "fd29f06f29a6d8aa",
             "parent_span_id": "0000000000000000",
             "name": "span",
-            "start_time_unix_nano": 1790701162838000000,
-            "end_time_unix_nano": 1790701163519000000,
+            "start_time_unix_nano": 1795715985524000000,
+            "end_time_unix_nano": 1795715986204000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "24"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "ux.view"
               },
               {
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
+              },
+              {
                 "key": "package",
                 "value": "@react-navigation/native"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
-              },
-              {
                 "key": "test.attr",
-                "value": "654321"
+                "value": "654321.0"
               },
               {
                 "key": "view.launch",
@@ -285,16 +305,20 @@
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -302,38 +326,38 @@
             ]
           },
           {
-            "trace_id": "a6bba180dd9840c3e53b34fa2f92b0d8",
-            "span_id": "a13cf38a2a57c25f",
+            "trace_id": "4bf2e98366ebe8b8cb6d93109da1a49a",
+            "span_id": "857ddf9149b8bdc4",
             "parent_span_id": "0000000000000000",
             "name": "log",
-            "start_time_unix_nano": 1790701163519000000,
-            "end_time_unix_nano": 1790701164131000000,
+            "start_time_unix_nano": 1795715986205000000,
+            "end_time_unix_nano": 1795715986781000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private.sequence_id",
-                "value": "25"
+                "key": "emb.process_identifier",
+                "value": "8d00270c9bb0c701"
               },
               {
-                "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.type",
                 "value": "ux.view"
               },
               {
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
+              },
+              {
                 "key": "package",
                 "value": "@react-navigation/native"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
-              },
-              {
                 "key": "test.attr",
-                "value": "654321"
+                "value": "654321.0"
               },
               {
                 "key": "view.launch",
@@ -350,16 +374,20 @@
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -367,17 +395,17 @@
             ]
           },
           {
-            "trace_id": "fa42f040c0d656cf3b5fec9a632fbf3b",
-            "span_id": "0cddf3ba551d314b",
+            "trace_id": "105b640868e4c5c5824ce7b9fcceef5e",
+            "span_id": "0ca38777c111f0be",
             "parent_span_id": "0000000000000000",
             "name": "emb-state-screen-automatic",
-            "start_time_unix_nano": 1790701161218000000,
-            "end_time_unix_nano": 1790701164830000000,
+            "start_time_unix_nano": 1795715983369000000,
+            "end_time_unix_nano": 1795715987906000000,
             "status": "Unset",
             "events": [
               {
                 "name": "transition",
-                "time_unix_nano": 1790701161217000000,
+                "time_unix_nano": 1795715983366000000,
                 "attributes": [
                   {
                     "key": "emb.state.new_value",
@@ -387,27 +415,27 @@
               },
               {
                 "name": "transition",
-                "time_unix_nano": 1790701164830000000,
+                "time_unix_nano": 1795715987905000000,
                 "attributes": [
                   {
                     "key": "emb.state.new_value",
                     "value": "Backgrounded"
+                  },
+                  {
+                    "key": "emb.state.value_type",
+                    "value": "system"
                   }
                 ]
               }
             ],
             "attributes": [
               {
-                "key": "emb.private",
-                "value": "true"
-              },
-              {
-                "key": "emb.private.sequence_id",
-                "value": "18"
-              },
-              {
                 "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "value": "8d00270c9bb0c701"
+              },
+              {
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.state.initial_value",
@@ -418,26 +446,34 @@
                 "value": "2"
               },
               {
+                "key": "emb.state.value_type",
+                "value": "system"
+              },
+              {
                 "key": "emb.type",
                 "value": "state"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
               }
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -445,26 +481,22 @@
             ]
           },
           {
-            "trace_id": "61335fe3e7ae0943aedd2652763b04c5",
-            "span_id": "6abb1c2d84a39cb8",
+            "trace_id": "2ae8a3fd67eb86f61a091fa94af22055",
+            "span_id": "9a109f09050eb05a",
             "parent_span_id": "0000000000000000",
             "name": "emb-state-network",
-            "start_time_unix_nano": 1790701161219000000,
-            "end_time_unix_nano": 1790701164831000000,
+            "start_time_unix_nano": 1795715983370000000,
+            "end_time_unix_nano": 1795715987906000000,
             "status": "Unset",
             "events": [],
             "attributes": [
               {
-                "key": "emb.private",
-                "value": "true"
-              },
-              {
-                "key": "emb.private.sequence_id",
-                "value": "19"
-              },
-              {
                 "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "value": "8d00270c9bb0c701"
+              },
+              {
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
               },
               {
                 "key": "emb.state.initial_value",
@@ -475,22 +507,26 @@
                 "value": "state"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
               }
             ],
             "links": [
               {
-                "span_id": "e94b4081cde69579",
-                "trace_id": "b646b31097f38ee0d2c167fca4a47834",
+                "span_id": "b522b77ff969c1c2",
+                "trace_id": "385e890bff0c8923952094944a8695c4",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "END_SESSION"
+                    "value": "END_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "E78E4678D7954230B4322CF24053F69B"
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -498,12 +534,12 @@
             ]
           },
           {
-            "trace_id": "b646b31097f38ee0d2c167fca4a47834",
-            "span_id": "e94b4081cde69579",
+            "trace_id": "385e890bff0c8923952094944a8695c4",
+            "span_id": "b522b77ff969c1c2",
             "parent_span_id": "0000000000000000",
             "name": "emb-session",
-            "start_time_unix_nano": 1790701161218000000,
-            "end_time_unix_nano": 1790701164831000000,
+            "start_time_unix_nano": 1795715983367000000,
+            "end_time_unix_nano": 1795715987906000000,
             "status": "Unset",
             "events": [],
             "attributes": [
@@ -513,7 +549,7 @@
               },
               {
                 "key": "emb.clock_network_drift",
-                "value": "5407536"
+                "value": "323"
               },
               {
                 "key": "emb.cold_start",
@@ -521,15 +557,11 @@
               },
               {
                 "key": "emb.disk_free_bytes",
-                "value": "4162596864"
+                "value": "9466351616"
               },
               {
                 "key": "emb.error_log_count",
                 "value": "0"
-              },
-              {
-                "key": "emb.heartbeat_time_unix_nano",
-                "value": "1790701163222000000"
               },
               {
                 "key": "emb.is_emulator",
@@ -545,23 +577,23 @@
               },
               {
                 "key": "emb.okhttp3_on_classpath",
-                "value": "4.12.0"
-              },
-              {
-                "key": "emb.private.sequence_id",
-                "value": "17"
+                "value": "4.12.1"
               },
               {
                 "key": "emb.process_identifier",
-                "value": "b89188d85f66e7cc"
+                "value": "8d00270c9bb0c701"
               },
               {
                 "key": "emb.session_end_type",
                 "value": "state"
               },
               {
-                "key": "emb.session_number",
-                "value": "331"
+                "key": "emb.session_part_id",
+                "value": "753A4E63065CE950C97BC3F82B3D4674"
+              },
+              {
+                "key": "emb.session_part_number",
+                "value": "12"
               },
               {
                 "key": "emb.session_start_type",
@@ -580,132 +612,236 @@
                 "value": "ux.session"
               },
               {
-                "key": "session.id",
-                "value": "E78E4678D7954230B4322CF24053F69B"
+                "key": "emb.user_session_id",
+                "value": "84D66C9134F0DB407E8F930FB1120FDC"
+              },
+              {
+                "key": "emb.user_session_inactivity_timeout_seconds",
+                "value": "1800"
+              },
+              {
+                "key": "emb.user_session_max_duration_seconds",
+                "value": "43200"
+              },
+              {
+                "key": "emb.user_session_number",
+                "value": "1"
+              },
+              {
+                "key": "emb.user_session_part_index",
+                "value": "12"
+              },
+              {
+                "key": "emb.user_session_start_ts",
+                "value": "1795715899712"
               }
             ],
             "links": [
               {
-                "span_id": "880345e0bae61c52",
-                "trace_id": "4a72c7489a9355c4c80242e4a36e7962",
+                "span_id": "c2249510ced3b0c4",
+                "trace_id": "0da36b3b77c38cb65a2c940164619129",
                 "attributes": [
                   {
                     "key": "emb.link_type",
-                    "value": "PREV_SESSION"
+                    "value": "PREV_SESSION_PART"
                   },
                   {
-                    "key": "session.id",
-                    "value": "1AB45271E90C441CA4A09E366A8596C4"
+                    "key": "emb.session_part_id",
+                    "value": "56CE737D7B8498CC2A64EA5CA3852995"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "268245c436c17055",
-                "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
+                "span_id": "58b74b6deea52eb8",
+                "trace_id": "f81283cea466a6b34b304bda0c4343bc",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "c6cb2127f8e19819",
-                "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
+                "span_id": "0e7a05e5adbedf7c",
+                "trace_id": "f81283cea466a6b34b304bda0c4343bc",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "1fa8558b950c9907",
-                "trace_id": "eebb485a00c2fd9dfeb4b1d526b6c645",
+                "span_id": "f530542463e9b726",
+                "trace_id": "f81283cea466a6b34b304bda0c4343bc",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "e4566dd89de6cd5d",
-                "trace_id": "4e146d27b2d4f67ca9aa48da4482839d",
+                "span_id": "d59e25f799623058",
+                "trace_id": "8bc170c2c3a6bf24558c2314956e24d9",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "4b408f019dd7f00d",
-                "trace_id": "7d3664789ca545da1da6130932751814",
+                "span_id": "fd29f06f29a6d8aa",
+                "trace_id": "3f8cba9000d621b5a181298360b952c7",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "a13cf38a2a57c25f",
-                "trace_id": "a6bba180dd9840c3e53b34fa2f92b0d8",
+                "span_id": "857ddf9149b8bdc4",
+                "trace_id": "4bf2e98366ebe8b8cb6d93109da1a49a",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "0cddf3ba551d314b",
-                "trace_id": "fa42f040c0d656cf3b5fec9a632fbf3b",
+                "span_id": "0ca38777c111f0be",
+                "trace_id": "105b640868e4c5c5824ce7b9fcceef5e",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "0cddf3ba551d314b",
-                "trace_id": "fa42f040c0d656cf3b5fec9a632fbf3b",
+                "span_id": "0ca38777c111f0be",
+                "trace_id": "105b640868e4c5c5824ce7b9fcceef5e",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "STATE"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "6abb1c2d84a39cb8",
-                "trace_id": "61335fe3e7ae0943aedd2652763b04c5",
+                "span_id": "9a109f09050eb05a",
+                "trace_id": "2ae8a3fd67eb86f61a091fa94af22055",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "ENDED_IN"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
               },
               {
-                "span_id": "6abb1c2d84a39cb8",
-                "trace_id": "61335fe3e7ae0943aedd2652763b04c5",
+                "span_id": "9a109f09050eb05a",
+                "trace_id": "2ae8a3fd67eb86f61a091fa94af22055",
                 "attributes": [
                   {
                     "key": "emb.link_type",
                     "value": "STATE"
+                  },
+                  {
+                    "key": "emb.session_part_id",
+                    "value": "753A4E63065CE950C97BC3F82B3D4674"
+                  },
+                  {
+                    "key": "emb.user_session_id",
+                    "value": "84D66C9134F0DB407E8F930FB1120FDC"
                   }
                 ],
                 "is_remote": false
@@ -715,31 +851,11 @@
         ],
         "span_snapshots": [
           {
-            "trace_id": "17b54827385e140641a000f99682e1c9",
-            "span_id": "3be9f73ca7ef7cf3",
-            "parent_span_id": "0000000000000000",
-            "name": "emb-thermal-state",
-            "start_time_unix_nano": 1790701149394000000,
-            "status": "Unset",
-            "events": [],
-            "attributes": [
-              {
-                "key": "emb.type",
-                "value": "perf.thermal_state"
-              },
-              {
-                "key": "status",
-                "value": "0"
-              }
-            ],
-            "links": []
-          },
-          {
-            "trace_id": "ad04e3b5332f0ebce8cca99846dda2cd",
-            "span_id": "c8b0431012746f8f",
+            "trace_id": "6402a5128da710226ae5c089172994cd",
+            "span_id": "a5742c40daaece17",
             "parent_span_id": "0000000000000000",
             "name": "emb-network-status",
-            "start_time_unix_nano": 1790701149465000000,
+            "start_time_unix_nano": 1795715975639000000,
             "status": "Unset",
             "events": [],
             "attributes": [
@@ -753,12 +869,32 @@
               }
             ],
             "links": []
+          },
+          {
+            "trace_id": "d72cad31c93554ffcacabda98b8222a2",
+            "span_id": "40ec30857c7f286a",
+            "parent_span_id": "0000000000000000",
+            "name": "emb-thermal-state",
+            "start_time_unix_nano": 1795715974137000000,
+            "status": "Unset",
+            "events": [],
+            "attributes": [
+              {
+                "key": "emb.type",
+                "value": "perf.thermal_state"
+              },
+              {
+                "key": "status",
+                "value": "0"
+              }
+            ],
+            "links": []
           }
         ],
         "shared_lib_symbol_mapping": {
-          "libappmodules.so": "ab4c0e0db4fac8392c4847c5b3dc543479188634",
+          "libappmodules.so": "f042f933f662acbd2fac23831eae0950343a0bce",
           "libc++_shared.so": "8f9b811782f82b7e96ef983939059539bc486507",
-          "libembrace-native.so": "35cedcf27cf57a11b659e2b4ff54dca526caac87",
+          "libembrace-native.so": "7d7532612c413a0e584aee3f653bbc5141bc56df",
           "libfbjni.so": "908a62be76b9bea375d88a9d714790c3d188ab34",
           "libhermestooling.so": "69dc64792648cd8539c5a3946aefef34199a1f99",
           "libhermesvm.so": "29e16b5b2961c04689f82bdb9fd52818e92ec6f2",
@@ -766,10 +902,10 @@
           "libjsi.so": "48dd9b2df37bf37e1dca714515014574379c74a4",
           "libnative-filters.so": "f5dabe8b01e9da9ad08ebb99f0e2f9e3f601d234",
           "libnative-imagetranscoder.so": "46588427304036cab21cb7115b8236f4a48c7773",
-          "libreact_codegen_rnscreens.so": "293a7afed2e6dbf172610befa88f7597764695ca",
-          "libreact_codegen_safeareacontext.so": "6241b4e9d7f54cacb817afb9da3f02394acebeb0",
+          "libreact_codegen_rnscreens.so": "54c2ba3bd0929a92ad9ed3e96d0409fb69f60d9b",
+          "libreact_codegen_safeareacontext.so": "0b8ac9e51bbcbf5cb8d5b989091c6e568e80b54d",
           "libreactnative.so": "6267efeacb3f99ce0851e1b20d162fb1ff4bb938",
-          "librnscreens.so": "46c88a1f347567e7c8eb28f836e6147964d08f65"
+          "librnscreens.so": "d7402598e70aa6232df45e1c0d01d8137e585c48"
         }
       }
     }

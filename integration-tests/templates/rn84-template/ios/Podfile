@@ -5,13 +5,6 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-# Resolve the Embrace post_install helper with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
-    "@embrace-io/react-native/ios/scripts/embrace_post_install.rb",
-    {paths: [process.argv[1]]},
-  )', __dir__]).strip
-
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
@@ -20,6 +13,11 @@ if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
 end
+
+# React Native 0.84's prebuilt core can't be imported as a module from dynamic frameworks, which the
+# Embrace iOS SDK's SPM package needs (fixed in 0.85 by facebook/react-native#54842). Build it from source.
+ENV['RCT_USE_PREBUILT_RNCORE'] ||= '0'
+ENV['RCT_USE_RN_DEP'] ||= '0'
 
 target 'ProjectName' do
   config = use_native_modules!
@@ -37,8 +35,5 @@ target 'ProjectName' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
-
-    # Adds/removes the app target's Embrace SPM dependencies based on the EMBRACE_USE_SPM flag
-    embrace_post_install(installer)
   end
 end

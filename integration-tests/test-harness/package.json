@@ -14,9 +14,9 @@
   "peerDependencies": {
     "@embrace-io/react-native": "*",
     "@embrace-io/react-native-navigation": "*",
-    "@embrace-io/react-native-otlp": "*",
     "@embrace-io/react-native-redux": "*",
-    "@embrace-io/react-native-tracer-provider": "*",
+    "@react-navigation/bottom-tabs": "*",
+    "@react-navigation/native": "*",
     "@reduxjs/toolkit": "*",
     "expo-router": "*",
     "react": "*",
@@ -24,23 +24,30 @@
     "react-native-navigation": "*"
   },
   "peerDependenciesMeta": {
+    "@react-navigation/bottom-tabs": {
+      "optional": true
+    },
+    "@react-navigation/native": {
+      "optional": true
+    },
     "expo-router": {
+      "optional": true
+    },
+    "react-native-navigation": {
       "optional": true
     }
   },
   "devDependencies": {
     "@embrace-io/react-native": "file:../artifacts/embrace-io-react-native-local.tgz",
     "@embrace-io/react-native-navigation": "file:../artifacts/embrace-io-react-native-navigation-local.tgz",
-    "@embrace-io/react-native-otlp": "file:../artifacts/embrace-io-react-native-otlp-local.tgz",
     "@embrace-io/react-native-redux": "file:../artifacts/embrace-io-react-native-redux-local.tgz",
-    "@embrace-io/react-native-tracer-provider": "file:../artifacts/embrace-io-react-native-tracer-provider-local.tgz",
     "@opentelemetry/api": "^1.9.0",
     "@reduxjs/toolkit": "^2.5.0",
-    "expo-router": "~3.5.14",
-    "react": "18.2.0",
-    "react-native": "0.74.1",
+    "expo-router": "~5.1.11",
+    "react": "18.3.1",
+    "react-native": "0.75.2",
     "react-native-navigation": "^7.40.3",
-    "react-native-screens": "3.34.0",
+    "react-native-screens": "4.4.0",
     "typescript": "~5.3.3"
   }
 }

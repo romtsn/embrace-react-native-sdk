@@ -1,8 +1,8 @@
 import {driver} from "@wdio/globals";
 import {endSession, tap} from "../helpers/app";
 import {goldenFile} from "../helpers/golden";
-import {getAttribute} from "../helpers/normalize";
 import {getPayloadSource} from "../helpers/payload_source";
+import {currentPlatform} from "../helpers/platform";
 
 describe("User", () => {
   const source = getPayloadSource();
@@ -11,7 +11,7 @@ describe("User", () => {
     await tap("USER TESTING", 500);
   });
 
-  // User identity and permanent session properties survive the session end and `noReset: true`,
+  // User identity and permanent and process session properties survive the session end and `noReset: true`,
   // so undo them or they leak into later tests and later specs.
   afterEach(async () => {
     await tap("USER TESTING");
@@ -28,8 +28,6 @@ describe("User", () => {
     // personas is a contains check: Android also carries the SDK-injected "first_day".
     expect(payload.sessionMetadata).toHaveMetadata({
       user_id: "user-identifier",
-      username: "user-name",
-      email: "user@test.com",
       personas: ["persona1"],
     });
   });
@@ -43,8 +41,6 @@ describe("User", () => {
     const payload = await source.getPayloads();
     // Cleared fields are omitted from the metadata rather than sent empty.
     expect(payload.sessionMetadata.user_id).toBeUndefined();
-    expect(payload.sessionMetadata.username).toBeUndefined();
-    expect(payload.sessionMetadata.email).toBeUndefined();
     expect(payload.sessionMetadata.personas ?? []).not.toContain("persona1");
   });
 
@@ -59,11 +55,11 @@ describe("User", () => {
     expect(personas).not.toContain("all-personas2");
   });
 
-  it("keeps permanent session properties across sessions and drops temporary ones", async () => {
+  it("keeps session properties for the whole user session across backgrounding", async () => {
     goldenFile("user-session-properties");
     await tap("Set Session Properties", 500);
     await endSession();
-    await endSession(); // second session, same app instance
+    await endSession();
 
     const payload = await source.getPayloads();
     const [first, second] = [...payload.sessionSpans].sort(
@@ -72,11 +68,13 @@ describe("User", () => {
     expect(first).toHaveAttributes({
       "emb.properties.my-property": "foo-bar",
       "emb.properties.my-permanent-property": "foo-bar-permanent",
+      "emb.properties.my-process-property": "foo-bar-process",
     });
     expect(second).toHaveAttributes({
+      "emb.properties.my-property": "foo-bar",
       "emb.properties.my-permanent-property": "foo-bar-permanent",
+      "emb.properties.my-process-property": "foo-bar-process",
     });
-    expect(getAttribute(second, "emb.properties.my-property")).toBe("");
   });
 
   it("returns device, session and last-run metadata", async () => {
@@ -93,6 +91,7 @@ describe("User", () => {
     // The id the SDK reported must be the one that lands on the flushed session span.
     await endSession();
     const payload = await source.getPayloads();
-    expect(payload.sessionSpans[0]).toHaveAttributes({"session.id": sessionId});
+    const sessionIdKey = currentPlatform() === "android" ? "emb.user_session_id" : "session.id";
+    expect(payload.sessionSpans[0]).toHaveAttributes({[sessionIdKey]: sessionId});
   });
 });

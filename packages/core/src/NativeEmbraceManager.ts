@@ -3,31 +3,23 @@ import type {TurboModule} from "react-native";
 import {TurboModuleRegistry} from "react-native";
 
 export interface Spec extends TurboModule {
-  isStarted(): Promise<boolean>;
-  startNativeEmbraceSDK(config: Object): Promise<boolean>;
+  initializeReactNativeSDK(config: Object): boolean;
   setJavaScriptBundlePath(path: string): Promise<boolean>;
-  getDefaultJavaScriptBundlePath(): Promise<string>;
   setJavaScriptPatchNumber(patch: string): Promise<boolean>;
-  setReactNativeSDKVersion(version: string): Promise<boolean>;
-  setReactNativeVersion(version: string): Promise<boolean>;
 
   getDeviceId(): Promise<string>;
-  getCurrentSessionId(): Promise<string>;
+  getCurrentUserSessionId(): Promise<string>;
   getLastRunEndState(): Promise<string>;
-  endSession(): Promise<boolean>;
-  addSessionProperty(
+  endUserSession(): Promise<boolean>;
+  addUserSessionProperty(
     key: string,
     value: string,
-    permanent: boolean,
+    scope: string,
   ): Promise<boolean>;
-  removeSessionProperty(key: string): Promise<boolean>;
+  removeUserSessionProperty(key: string): Promise<boolean>;
 
   setUserIdentifier(userIdentifier: string): Promise<boolean>;
   clearUserIdentifier(): Promise<boolean>;
-  setUsername(userName: string): Promise<boolean>;
-  clearUsername(): Promise<boolean>;
-  setUserEmail(userEmail: string): Promise<boolean>;
-  clearUserEmail(): Promise<boolean>;
   addUserPersona(persona: string): Promise<boolean>;
   clearUserPersona(persona: string): Promise<boolean>;
   clearAllUserPersonas(): Promise<boolean>;

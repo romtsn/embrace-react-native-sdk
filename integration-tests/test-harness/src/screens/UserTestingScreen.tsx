@@ -6,17 +6,13 @@ import TestButton from "../components/TestButton";
 import {
   setUserIdentifier,
   clearUserIdentifier,
-  setUsername,
-  clearUsername,
-  setUserEmail,
-  clearUserEmail,
   addUserPersona,
   clearUserPersona,
   clearAllUserPersonas,
-  addSessionProperty,
-  removeSessionProperty,
+  addUserSessionProperty,
+  removeUserSessionProperty,
   getDeviceId,
-  getCurrentSessionId,
+  getCurrentUserSessionId,
   getLastRunEndState,
 } from "@embrace-io/react-native";
 
@@ -29,8 +25,6 @@ const UserTestingScreen = () => {
   const setUserProperties = useCallback(async () => {
     try {
       await setUserIdentifier("user-identifier");
-      await setUsername("user-name");
-      await setUserEmail("user@test.com");
       await addUserPersona("persona1");
     } catch (e) {
       console.log("failed to set user properties");
@@ -40,8 +34,6 @@ const UserTestingScreen = () => {
   const clearUserProperties = useCallback(async () => {
     try {
       await clearUserIdentifier();
-      await clearUsername();
-      await clearUserEmail();
       await clearUserPersona("persona1");
     } catch (e) {
       console.log("failed to clear user properties");
@@ -60,11 +52,16 @@ const UserTestingScreen = () => {
 
   const setSessionProperties = useCallback(async () => {
     try {
-      await addSessionProperty("my-property", "foo-bar", false);
-      await addSessionProperty(
+      await addUserSessionProperty("my-property", "foo-bar");
+      await addUserSessionProperty(
         "my-permanent-property",
         "foo-bar-permanent",
-        true,
+        "permanent",
+      );
+      await addUserSessionProperty(
+        "my-process-property",
+        "foo-bar-process",
+        "process",
       );
     } catch (e) {
       console.log("failed to set session properties");
@@ -73,8 +70,9 @@ const UserTestingScreen = () => {
 
   const clearSessionProperties = useCallback(async () => {
     try {
-      await removeSessionProperty("my-property");
-      await removeSessionProperty("my-permanent-property");
+      await removeUserSessionProperty("my-property");
+      await removeUserSessionProperty("my-permanent-property");
+      await removeUserSessionProperty("my-process-property");
     } catch (e) {
       console.log("failed to clear session properties");
     }
@@ -90,7 +88,7 @@ const UserTestingScreen = () => {
     try {
       setMetadata({
         deviceId: await getDeviceId(),
-        sessionId: await getCurrentSessionId(),
+        sessionId: await getCurrentUserSessionId(),
         lastRunEndState: await getLastRunEndState(),
       });
     } catch (e) {

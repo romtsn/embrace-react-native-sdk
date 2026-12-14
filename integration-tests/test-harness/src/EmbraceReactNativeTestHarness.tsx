@@ -1,42 +1,32 @@
+import {embraceInitialized} from "./embrace";
 import * as React from "react";
-import {useEmbraceNativeTracerProvider} from "@embrace-io/react-native-tracer-provider";
 import {
   NavigationContainer,
   useNavigationContainerRef,
 } from "@react-navigation/native";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {EmbraceNavigationTracker} from "@embrace-io/react-native-navigation";
-import {useEmbraceSDK} from "./useEmbraceSDK";
-import {EmbraceSDKStatus} from "./EmbraceSDKStatus";
+import {EmbraceNotInitialized} from "./EmbraceNotInitialized";
 import {LogTestingScreen} from "./screens/LogTestingScreen";
 import {UserTestingScreen} from "./screens/UserTestingScreen";
 import {SpanTestingScreen} from "./screens/SpanTestingScreen";
 import {NetworkTestingScreen} from "./screens/NetworkTestingScreen";
 import {ReduxTestingScreen} from "./screens/ReduxTestingScreen";
-import FullScreenMessage from "./components/FullScreenMessage";
 
 const Tab = createBottomTabNavigator();
 
 const EmbraceReactNativeTestHarness = () => {
-  const {isPending, isStarted, error} = useEmbraceSDK();
   const navigationContainer = useNavigationContainerRef();
   const navigationContainerRef = React.useRef(navigationContainer);
-  const {tracerProvider, isLoading: isLoadingTracerProvider} =
-    useEmbraceNativeTracerProvider({}, isStarted);
 
-  if (isPending || !isStarted) {
-    return <EmbraceSDKStatus isPending={isPending} error={error} />;
-  }
-
-  if (isLoadingTracerProvider || tracerProvider === null) {
-    return <FullScreenMessage msg="Loading Tracer Provider" />;
+  if (!embraceInitialized) {
+    return <EmbraceNotInitialized />;
   }
 
   return (
     <NavigationContainer ref={navigationContainer}>
       <EmbraceNavigationTracker
         ref={navigationContainerRef}
-        tracerProvider={tracerProvider}
         screenAttributes={{
           "test.attr": 654321,
           package: "@react-navigation/native",

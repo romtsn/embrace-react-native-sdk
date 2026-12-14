@@ -6,17 +6,13 @@ much needed additional context (logs and user info) and measure the timing of ke
 
 For additional info please refer to the [React Native Guide](https://embrace.io/docs/react-native).
 
-> [!IMPORTANT]
-> Starting the native SDK from JavaScript (`sdkConfig.ios`, `sdkConfig.exporters`) and `@embrace-io/react-native-otlp`
-> are deprecated and will be removed in the next major release. Start Embrace in native code as described in
-> [Native Setup](#native-setup) and
-> [Start Embrace SDK in the native side](https://embrace.io/docs/react-native/integration/session-reporting/#start-embrace-sdk-in-the-native-side).
-
 # Requirements
 
-Only an Embrace App ID and an Embrace API Token.
-
-_If you need an App ID and API Token, [Go to our dashboard](https://dash.embrace.io/signup/) to create an account._
+- An Embrace App ID and an Embrace API Token. _If you need them, [go to our dashboard](https://dash.embrace.io/signup/)
+  to create an account._
+- React Native 0.75 or later. Expo apps need Expo 52 or later.
+- iOS apps must target iOS 15.0 or later and be built with dynamic frameworks, see
+  [iOS dynamic frameworks](#ios-dynamic-frameworks).
 
 # Integration
 
@@ -34,11 +30,14 @@ yarn:
 yarn add @embrace-io/react-native
 ```
 
-For iOS you will also need to install or update pods for the application:
+For iOS you will also need to install or update pods for the application, using dynamic frameworks:
 
 ```sh
-cd ios && pod install --repo-update
+cd ios && USE_FRAMEWORKS=dynamic pod install --repo-update
 ```
+
+This also adds the Embrace iOS SDK to your app through Swift Package Manager. No Embrace lines are needed in your
+Podfile.
 
 ## Native Setup
 
@@ -48,12 +47,15 @@ setup script, or applying them manually. Each options is described below.
 ### Using the Expo config plugin
 
 If you are using Expo's `prebuild` system to manage your native files you can make use of our config plugin. In your
-`app.json` configure the plugin with your Embrace application IDs and symbol upload API token:
+`app.json` configure the plugin with your Embrace application IDs and symbol upload API token, and add
+[expo-build-properties](https://docs.expo.dev/versions/latest/sdk/build-properties/) to build iOS with dynamic
+frameworks:
 
 ```json
     "plugins": [
         ...
-        
+
+        ["expo-build-properties", {"ios": {"useFrameworks": "dynamic"}}],
         [
             "@embrace-io/react-native/lib/app.plugin.js",
             {
@@ -65,10 +67,7 @@ If you are using Expo's `prebuild` system to manage your native files you can ma
     ],
 ```
 
-Refer to [EmbraceProps](./src/plugin//types.ts) for the full set properties available to configure the plugin.
-
-To source the Embrace iOS SDK from Swift Package Manager instead of CocoaPods, set the `iOSUseSPM` property. See
-[Sourcing the Embrace iOS SDK from SPM](#sourcing-the-embrace-ios-sdk-from-spm) below.
+Refer to [EmbraceProps](./src/plugin/types.ts) for the full set of properties available to configure the plugin.
 
 The next time you run `npx expo prebuild` the native Android and iOS files should be updated with the changes required
 by the Embrace SDK. Note that there are other customizations and advanced features of the SDK such as [OTLP Export](https://embrace.io/docs/react-native/features/otlp/#initializing-in-the-native-layer)
@@ -92,19 +91,15 @@ node node_modules/@embrace-io/react-native/lib/scripts/setup/installIos.js
 
 To apply the native setup manually refer to [this section of our guide](https://embrace.io/docs/react-native/integration/add-embrace-sdk/#native-setup) to add the native SDKs, then follow the steps to [start the Embrace SDK in the native side](https://embrace.io/docs/react-native/integration/session-reporting/#start-embrace-sdk-in-the-native-side).
 
-## Sourcing the Embrace iOS SDK from SPM
+## iOS dynamic frameworks
 
-By default the Embrace iOS SDK is installed as a CocoaPods dependency, but can be configured to source the iOS SDK from Swift Package Manager instead. SPM mode uses React Native's `spm_dependency` helper, which requires React Native >= 0.75 and `USE_FRAMEWORKS=dynamic`.
+The Embrace iOS SDK is installed through Swift Package Manager, which needs your app built with dynamic frameworks.
+`pod install` stops with an error if it isn't.
 
-If you are using the Expo config plugin, set the `iOSUseSPM` property and add
-[expo-build-properties](https://docs.expo.dev/versions/latest/sdk/build-properties/) with `ios.useFrameworks: "dynamic"`,
-see [the plugin's README](./src/plugin/README.md#sourcing-the-embrace-ios-sdk-from-spm) for a full example.
-
-Otherwise opt in when installing pods:
-
-```shell
-EMBRACE_USE_SPM=1 USE_FRAMEWORKS=dynamic pod install
-```
+- With the Expo config plugin, add `expo-build-properties` with `ios.useFrameworks: "dynamic"` as shown
+  [above](#using-the-expo-config-plugin).
+- Otherwise run `USE_FRAMEWORKS=dynamic pod install`, or add `use_frameworks! :linkage => :dynamic` to the app target
+  in your `ios/Podfile`.
 
 ## Initialize the Embrace SDK
 
@@ -115,26 +110,11 @@ scripts in [Native Setup](#native-setup) do this for you; if you set up manually
 Then call `initialize` once, at the top level of your application, to set up tracking on the JS side:
 
 ```javascript
-import React, { useEffect } from 'react'
 import { initialize } from '@embrace-io/react-native';
 
+initialize({ trackUnhandledRejections: true });
+
 const App = () => {
-  useEffect(() => {
-    const initEmbrace = async () => {
-      try {
-        const isStarted = await initialize({ trackUnhandledRejections: true });
-
-        if (isStarted) {
-          // do something
-        }
-      } catch {
-        console.log("Error initializing Embrace SDK");
-      }
-    };
-
-    initEmbrace();
-  }, []); // you should only initialize the Embrace SDK once.
-
   // regular content of the application
   return (
     ...
@@ -143,6 +123,13 @@ const App = () => {
 
 export default App
 ```
+
+Refer to [EmbraceConfig](./src/initialize.ts) for the full set of options available to configure `initialize`.
+
+By default `initialize` also sets up the Embrace tracer provider and registers it, together with its context manager, as the
+OpenTelemetry globals. To keep the provider without registering the globals, pass `tracerProviderConfig: {registerGlobally: false}`, or to skip the provider entirely, pass `setupTracerProvider: false`. 
+
+Use `getEmbraceTracer()` to get a tracer, or `getEmbraceTracerProvider()` to get the provider. For more information, see [Traces](https://embrace.io/docs/react-native/features/traces/).
 
 ## Uploading source maps
 
@@ -153,8 +140,8 @@ Refer to our guide on [uploading symbol files](https://embrace.io/docs/react-nat
 
 Additional features for our SDK are kept in other packages to allow you to include just the dependencies for the ones
 you are using and to keep your overall bundle size smaller. Once this core package is installed you can check out the
-documentation in our [Feature Reference](/react-native/features/) to learn more about these additional packages. The
-various screens in our [Test Harness](https://github.com/embrace-io/embrace-react-native-sdk/tree/main/integration-tests/test-harness)
+documentation in our [Feature Reference](https://embrace.io/docs/react-native/features/) to learn more about these
+additional packages. The various screens in our [Test Harness](https://github.com/embrace-io/embrace-react-native-sdk/tree/main/integration-tests/test-harness)
 also provide examples of how these packages can be used with the core SDK.
 
 ## Troubleshooting
